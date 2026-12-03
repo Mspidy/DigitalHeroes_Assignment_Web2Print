@@ -8,10 +8,22 @@ INSTALLED_APPS=['django.contrib.auth','django.contrib.contenttypes','django.cont
 MIDDLEWARE=['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware']
 ROOT_URLCONF='config.urls'; TEMPLATES=[{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR/'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.debug','django.template.context_processors.request','django.contrib.auth.context_processors.auth','django.contrib.messages.context_processors.messages']}}]
 WSGI_APPLICATION='config.wsgi.application'; ASGI_APPLICATION='config.asgi.application'
-if os.getenv('DATABASE_URL') and os.getenv('DATABASE_URL').startswith('postgres'):
- import dj_database_url
- DATABASES={'default':dj_database_url.parse(os.environ['postgresql://neondb_owner:npg_jYlxPB0Lasd9@ep-super-dawn-bb6g5qen-pooler.c-15.us-east-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require'],conn_max_age=600)}
-else: DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':BASE_DIR/'db.sqlite3'}}
+
+import os
+import dj_database_url
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+#if DATABASE_URL and DATABASE_URL.startswith(("postgresql://neondb_owner:npg_jYlxPB0Lasd9@ep-super-dawn-bb6g5qen-pooler.c-15.us-east-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require")):
+DATABASES = {
+    "default": dj_database_url.parse(
+        "postgresql://neondb_owner:npg_jYlxPB0Lasd9@ep-super-dawn-bb6g5qen-pooler.c-15.us-east-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
+}
+
+
 AUTH_PASSWORD_VALIDATORS=[{'NAME':'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},{'NAME':'django.contrib.auth.password_validation.MinimumLengthValidator'}]
 LANGUAGE_CODE='en-us'; TIME_ZONE='Asia/Kolkata'; USE_I18N=True; USE_TZ=True
 STATIC_URL='static/'; STATICFILES_DIRS=[BASE_DIR/'static']; STATIC_ROOT=BASE_DIR/'staticfiles'; MEDIA_URL='media/'; MEDIA_ROOT=BASE_DIR/'media'
