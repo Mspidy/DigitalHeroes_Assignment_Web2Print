@@ -10,7 +10,7 @@ ROOT_URLCONF='config.urls'; TEMPLATES=[{'BACKEND':'django.template.backends.djan
 WSGI_APPLICATION='config.wsgi.application'; ASGI_APPLICATION='config.asgi.application'
 if os.getenv('DATABASE_URL') and os.getenv('DATABASE_URL').startswith('postgres'):
  import dj_database_url
- DATABASES={'default':dj_database_url.parse(os.environ['DATABASE_URL'],conn_max_age=600)}
+ DATABASES={'default':dj_database_url.parse(os.environ['postgresql://neondb_owner:npg_jYlxPB0Lasd9@ep-super-dawn-bb6g5qen-pooler.c-15.us-east-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require'],conn_max_age=600)}
 else: DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':BASE_DIR/'db.sqlite3'}}
 AUTH_PASSWORD_VALIDATORS=[{'NAME':'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},{'NAME':'django.contrib.auth.password_validation.MinimumLengthValidator'}]
 LANGUAGE_CODE='en-us'; TIME_ZONE='Asia/Kolkata'; USE_I18N=True; USE_TZ=True
